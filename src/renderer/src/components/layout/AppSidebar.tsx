@@ -1,6 +1,7 @@
 /** Left-hand nav shown on every authenticated screen. */
 import { NavLink } from 'react-router-dom'
 import { History, House, LayoutGrid, Settings, SquareStack } from 'lucide-react'
+import { WhisperFlowLogo } from '@/components/brand/WhisperFlowLogo'
 import { UsageMeter } from '@/components/ui/UsageMeter'
 import { planLimit, usageSummary } from '@/lib/usage'
 import { useApp } from '@/store/AppStore'
@@ -47,7 +48,7 @@ export function AppSidebar() {
   return (
     <aside className="flex w-[260px] flex-shrink-0 flex-col border-r border-line bg-sidebar">
       <div className="drag flex items-center px-5 pb-5 pt-10">
-        <span className="card-title text-primary">WhisperFlow</span>
+        <WhisperFlowLogo className="h-6 w-auto" />
       </div>
 
       <nav className="flex flex-1 flex-col gap-1 px-4">

@@ -1,5 +1,6 @@
 /** Split auth layout: product carousel on the left, form panel on the right. */
 import type { ReactNode } from 'react'
+import { WhisperFlowLogo } from '@/components/brand/WhisperFlowLogo'
 import { AuthCarousel } from './AuthCarousel'
 
 interface Props {
@@ -18,7 +19,7 @@ export function AuthShell({ heading, subheading, children }: Props) {
         <div className="pointer-events-none absolute -bottom-24 -left-16 h-72 w-72 rounded-full bg-accent-subtle blur-[90px]" />
 
         <div className="relative z-10 flex items-center gap-3">
-          <span className="card-title">WhisperFlow</span>
+          <WhisperFlowLogo className="h-6 w-auto" />
         </div>
 
         <AuthCarousel />

@@ -2,6 +2,8 @@
 
 A functional desktop prototype of WhisperFlow, a voice-first dictation app. It opens as a real macOS window, works entirely offline, and covers all 20 screens from the design handover.
 
+**Live demo:** [whisperflow-plum.vercel.app](https://whisperflow-plum.vercel.app/)
+
 No backend. No API keys. No real microphone or AI calls. All data is dummy data held in memory and resets on reload — see `.claude/decisions/002-electron-react-desktop-stack.md` for the rationale.
 
 ## Key product bets

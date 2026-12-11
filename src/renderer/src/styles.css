@@ -1,0 +1,721 @@
+/*
+ * Global styles + the WhisperFlow design system.
+ *
+ * Token values come from designs/WhisperFlow_design_system/tokens.css.
+ * Tailwind v4 reads @theme; the old token names are mapped to the new roles so
+ * existing utilities keep working while components move to the .wf-* classes.
+ */
+@import 'tailwindcss';
+
+:root,
+[data-theme='dark'] {
+  --bg: #15171c;
+  --sidebar: #1b1d22;
+  --surface: #1e2027;
+  --surface-hover: #23262e;
+  --surface-chip: #2b2e37;
+  --surface-chip-hover: #343843;
+  --border: #ffffff14;
+  --text: #ffffff;
+  --text-muted: #9a9da6;
+  --accent: #8b7cf6;
+  --accent-hover: #a094f8;
+  --accent-soft: #8b7cf629;
+  --on-accent: #15171c;
+  --success: #34d399;
+  --warning: #f5b544;
+  --danger: #f26b6b;
+}
+
+[data-theme='light'] {
+  --bg: #f6f6f8;
+  --sidebar: #ecedf1;
+  --surface: #ffffff;
+  --surface-hover: #f3f3f6;
+  --surface-chip: #ecedf1;
+  --surface-chip-hover: #e1e3e9;
+  --border: #00000014;
+  --text: #15171c;
+  --text-muted: #5e616b;
+  --accent: #5b49d6;
+  --accent-hover: #4b39c4;
+  --accent-soft: #5b49d61f;
+  --on-accent: #ffffff;
+  --success: #0f7b55;
+  --warning: #8a5a00;
+  --danger: #c23838;
+}
+
+:root {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-pill: 999px;
+  --font-sans: -apple-system, 'SF Pro Text', 'Inter', 'Segoe UI', system-ui, sans-serif;
+  --text-greeting: 600 32px/38px var(--font-sans);
+  --text-title: 600 20px/26px var(--font-sans);
+  --text-card-title: 600 16px/22px var(--font-sans);
+  --text-nav: 500 15px/20px var(--font-sans);
+  --text-body: 400 14px/20px var(--font-sans);
+  --text-body-strong: 600 14px/20px var(--font-sans);
+  --text-label: 500 12px/16px var(--font-sans);
+  --text-badge: 700 11px/14px var(--font-sans);
+}
+
+@theme {
+  /* Page + surfaces */
+  --color-base: var(--bg);
+  --color-bg: var(--bg);
+  --color-sidebar: var(--sidebar);
+  --color-surface: var(--surface);
+  --color-surface-hover: var(--surface-hover);
+  --color-surface-chip: var(--surface-chip);
+  --color-surface-chip-hover: var(--surface-chip-hover);
+
+  /* Backwards-compatible aliases used across the screens. */
+  --color-elevated: var(--surface-chip);
+  --color-hover: var(--surface-hover);
+  --color-line: var(--border);
+  --color-line-soft: var(--border);
+
+  /* Text */
+  --color-primary: var(--text);
+  --color-secondary: var(--text-muted);
+  --color-tertiary: var(--text-muted);
+  --color-soft: var(--text);
+
+  /* Accent */
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-subtle: var(--accent-soft);
+  --color-accent-text: var(--accent);
+  --color-on-accent: var(--on-accent);
+
+  /* Status */
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
+
+  /* Type */
+  --font-sans: -apple-system, 'SF Pro Text', 'Inter', 'Segoe UI', system-ui, sans-serif;
+  --font-mono: -apple-system, 'SF Pro Text', 'Inter', 'Segoe UI', system-ui, sans-serif;
+
+  /* Shape */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-2xl: 20px;
+  --radius-3xl: 24px;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  user-select: none; /* desktop-app feel; inputs and transcripts re-enable it */
+  overflow: hidden;
+}
+
+input,
+textarea,
+[contenteditable],
+.selectable {
+  user-select: text;
+}
+
+/* Areas of the custom title bar that drag the window. */
+.drag {
+  -webkit-app-region: drag;
+}
+.no-drag {
+  -webkit-app-region: no-drag;
+}
+
+/* Thin overlay scrollbars using the design tokens. */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--surface-chip);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Every interactive control gets the 2px accent focus ring. */
+:where(button, a, input, textarea, select, [role='button'], [role='tab'], [role='switch']):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Lucide is the stand-in icon set: 1.5px stroke, round caps and joins. */
+svg.lucide {
+  stroke-width: 1.5;
+}
+
+@layer components {
+  /* ---- Type scale (tokens.css) ---- */
+  .greeting {
+    font-family: var(--font-sans);
+    font-size: 32px;
+    line-height: 38px;
+    font-weight: 600;
+    letter-spacing: -0.8px;
+  }
+  .title {
+    font-family: var(--font-sans);
+    font-size: 20px;
+    line-height: 26px;
+    font-weight: 600;
+    letter-spacing: -0.3px;
+  }
+  .card-title {
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 22px;
+    font-weight: 600;
+    letter-spacing: 0;
+  }
+  .nav {
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 20px;
+    font-weight: 500;
+    letter-spacing: 0;
+  }
+  .body {
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 400;
+    letter-spacing: 0;
+  }
+  .body-strong {
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 600;
+    letter-spacing: 0;
+  }
+  .label {
+    font-family: var(--font-sans);
+    font-size: 12px;
+    line-height: 16px;
+    font-weight: 500;
+    letter-spacing: 0;
+  }
+  .badge {
+    font-family: var(--font-sans);
+    font-size: 11px;
+    line-height: 14px;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+  }
+
+  /* ---- Icons ---- */
+  .wf-icon {
+    flex-shrink: 0;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  /* ---- Actions ---- */
+  .wf-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: 10px var(--space-4);
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border);
+    background: var(--surface-chip);
+    color: var(--text);
+    font: 600 14px/20px var(--font-sans);
+    cursor: pointer;
+    white-space: nowrap;
+    transition:
+      background 0.18s,
+      border-color 0.18s,
+      color 0.18s;
+  }
+  .wf-btn:hover {
+    background: var(--surface-chip-hover);
+  }
+  .wf-btn--primary {
+    background: var(--accent);
+    color: var(--on-accent);
+    border-color: transparent;
+  }
+  .wf-btn--primary:hover {
+    background: var(--accent-hover);
+  }
+  .wf-btn--ghost {
+    background: transparent;
+    border-color: transparent;
+  }
+  .wf-btn--ghost:hover {
+    background: var(--surface-chip);
+  }
+  .wf-btn--danger {
+    background: transparent;
+    color: var(--danger);
+    border-color: color-mix(in srgb, var(--danger) 35%, transparent);
+  }
+  .wf-btn--danger:hover {
+    background: color-mix(in srgb, var(--danger) 12%, transparent);
+  }
+  .wf-btn:disabled {
+    opacity: 0.5;
+    cursor: default;
+  }
+  .wf-btn:focus-visible,
+  .wf-nav:focus-visible,
+  .wf-arrow:focus-visible,
+  .wf-tut:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  .wf-key {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border);
+    background: var(--surface-chip);
+    color: var(--text);
+    font: 600 14px/20px var(--font-sans);
+    white-space: nowrap;
+  }
+
+  .wf-key--compact {
+    padding: 3px 6px;
+    font: 600 12px/16px var(--font-sans);
+  }
+
+  /* ---- Containers ---- */
+  .wf-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-xl);
+    color: var(--text);
+  }
+  .wf-card--pad {
+    padding: 22px var(--space-6);
+  }
+  .wf-mode {
+    transition:
+      background 0.18s,
+      transform 0.18s;
+  }
+  .wf-mode:hover {
+    background: var(--surface-hover);
+    transform: translateY(-1px);
+  }
+  .wf-mode__head {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    font: 600 17px/22px var(--font-sans);
+    margin-bottom: var(--space-4);
+    color: var(--text);
+  }
+  .wf-mode__head .wf-icon {
+    color: var(--text-muted);
+  }
+  .wf-mode__body {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    font: 400 15px/22px var(--font-sans);
+    color: var(--text-muted);
+  }
+
+  .wf-list {
+    padding: var(--space-2) var(--space-6);
+  }
+  .wf-row {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    padding: 18px 0;
+  }
+  .wf-row + .wf-row {
+    border-top: 1px solid var(--border);
+  }
+  .wf-row__tile {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    background: var(--surface-chip);
+    border: 1px solid var(--border);
+    display: grid;
+    place-items: center;
+    color: var(--text);
+    flex-shrink: 0;
+  }
+  .wf-row__body {
+    flex: 1;
+    min-width: 0;
+  }
+  .wf-row__title {
+    font: 600 16px/22px var(--font-sans);
+    color: var(--text);
+  }
+  .wf-row__desc {
+    font: 400 14px/20px var(--font-sans);
+    color: var(--text-muted);
+  }
+  .wf-row__desc b {
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  /* ---- Navigation ---- */
+  .wf-nav {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: 11px 14px;
+    border-radius: var(--radius-md);
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--text-muted);
+    font: 500 15px/20px var(--font-sans);
+    cursor: pointer;
+    width: 100%;
+    text-align: left;
+    transition:
+      background 0.18s,
+      color 0.18s;
+  }
+  .wf-nav:hover {
+    color: var(--text);
+    background: var(--surface-hover);
+  }
+  .wf-nav--active {
+    color: var(--text);
+    background: var(--surface);
+    border-color: var(--border);
+  }
+
+  /* ---- Usage meter ---- */
+  .wf-usage {
+    padding: var(--space-4);
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-family: var(--font-sans);
+  }
+  .wf-usage__title {
+    font: 500 14px/20px var(--font-sans);
+    color: var(--text-muted);
+    margin-bottom: var(--space-3);
+  }
+  .wf-usage__row {
+    display: flex;
+    justify-content: space-between;
+    font: 600 14px/20px var(--font-sans);
+    margin-bottom: var(--space-2);
+  }
+  .wf-usage__bar {
+    height: 4px;
+    border-radius: 4px;
+    background: var(--surface-chip);
+    overflow: hidden;
+    margin: var(--space-3) 0 var(--space-4);
+  }
+  .wf-usage__bar i {
+    display: block;
+    height: 100%;
+    background: var(--accent);
+    border-radius: 4px;
+  }
+  .wf-usage__foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font: 500 12px/16px var(--font-sans);
+    color: var(--text-muted);
+  }
+
+  /* ---- Badges ---- */
+  .wf-badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--border);
+    background: var(--surface-chip);
+    color: var(--text-muted);
+    font: 700 11px/14px var(--font-sans);
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+  }
+  .wf-badge--accent {
+    background: var(--accent);
+    color: var(--on-accent);
+    border-color: transparent;
+  }
+  .wf-badge--success {
+    background: color-mix(in srgb, var(--success) 15%, transparent);
+    color: var(--success);
+    border-color: color-mix(in srgb, var(--success) 30%, transparent);
+  }
+  .wf-badge--warning {
+    background: color-mix(in srgb, var(--warning) 15%, transparent);
+    color: var(--warning);
+    border-color: color-mix(in srgb, var(--warning) 30%, transparent);
+  }
+  .wf-badge--danger {
+    background: color-mix(in srgb, var(--danger) 15%, transparent);
+    color: var(--danger);
+    border-color: color-mix(in srgb, var(--danger) 30%, transparent);
+  }
+
+  /* ---- Tutorial cards ---- */
+  .wf-tut {
+    position: relative;
+    overflow: hidden;
+    min-height: 210px;
+    padding: 20px;
+    border-radius: var(--radius-xl);
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-family: var(--font-sans);
+    cursor: pointer;
+    text-align: left;
+    width: 100%;
+    display: block;
+    transition: transform 0.18s;
+  }
+  .wf-tut:hover {
+    transform: translateY(-2px);
+  }
+  .wf-tut--a {
+    background: var(--accent-soft);
+  }
+  .wf-tut--b {
+    background: var(--surface);
+  }
+  .wf-tut--c {
+    background: var(--surface-chip);
+  }
+  .wf-tut__time {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    font: 500 12px/16px var(--font-sans);
+    padding: 4px 10px;
+    border-radius: var(--radius-pill);
+    background: var(--bg);
+    color: var(--text);
+  }
+  .wf-tut h3 {
+    font: 600 18px/24px var(--font-sans);
+    margin: 12px 0 6px;
+  }
+  .wf-tut p {
+    font: 400 14px/20px var(--font-sans);
+    color: var(--text-muted);
+    max-width: 80%;
+    margin: 0;
+  }
+  .wf-tut__wave {
+    position: absolute;
+    left: 20px;
+    bottom: 20px;
+    display: flex;
+    gap: 4px;
+    align-items: flex-end;
+    height: 34px;
+  }
+  .wf-tut__wave i {
+    display: block;
+    width: 4px;
+    border-radius: 4px;
+    background: var(--accent);
+  }
+  .wf-tut__play {
+    position: absolute;
+    right: 20px;
+    bottom: 20px;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: var(--on-accent);
+    display: grid;
+    place-items: center;
+  }
+
+  /* ---- Round tutorial arrows ---- */
+  .wf-arrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--border);
+    background: var(--surface-chip);
+    color: var(--text);
+    cursor: pointer;
+    transition:
+      background 0.18s,
+      color 0.18s;
+  }
+  .wf-arrow:hover {
+    background: var(--surface-chip-hover);
+  }
+  .wf-arrow:disabled {
+    opacity: 0.4;
+    cursor: default;
+  }
+
+  /* ---- Controls ---- */
+  .wf-input {
+    width: 100%;
+    padding: var(--space-3) var(--space-4);
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border);
+    background: var(--surface-chip);
+    color: var(--text);
+    font: 400 14px/20px var(--font-sans);
+    transition:
+      background 0.18s,
+      border-color 0.18s;
+  }
+  .wf-input::placeholder {
+    color: var(--text-muted);
+  }
+  .wf-input:hover {
+    background: var(--surface-chip-hover);
+  }
+  .wf-input:focus {
+    outline: none;
+    border-color: var(--accent);
+  }
+  .wf-input:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  .wf-input option {
+    background: var(--surface);
+    color: var(--text);
+  }
+
+  /* ---- Overlay ---- */
+  .wf-overlay {
+    background: color-mix(in srgb, var(--bg) 80%, transparent);
+  }
+}
+
+/* Recording ring and fade-in used by the dictation and modal transitions. */
+@keyframes pulse-ring {
+  0% {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+  100% {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes wave {
+  0%,
+  100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+.animate-pulse-ring {
+  animation: pulse-ring 1.6s ease-out infinite;
+}
+.animate-fade-in {
+  animation: fade-in 0.18s ease-out;
+}
+.animate-wave {
+  animation: wave 1s ease-in-out infinite;
+  transform-origin: center;
+}
+
+/* Floating dictation drawer: drops from the top edge, drains into the close-button ring. */
+@keyframes drawer-in {
+  from {
+    opacity: 0;
+    transform: translateY(-120%);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes drawer-out {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-120%);
+  }
+}
+@keyframes drawer-countdown {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: var(--ring-length);
+  }
+}
+.animate-drawer-in {
+  animation: drawer-in 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.animate-drawer-out {
+  animation: drawer-out 0.18s ease-in forwards;
+}
+.animate-drawer-countdown {
+  animation: drawer-countdown 5s linear forwards;
+}
+body.overlay-body {
+  background: transparent;
+}
+body.overlay-web {
+  background: var(--bg);
+}

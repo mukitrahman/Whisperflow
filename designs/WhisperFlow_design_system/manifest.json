@@ -1,0 +1,87 @@
+{
+  "manifestVersion": 3,
+  "name": "WhisperFlow",
+  "namespace": "WhisperFlow",
+  "files": [
+    "Implementation.md",
+    "components/Badge/README.md",
+    "components/Button/README.md",
+    "components/Card/README.md",
+    "components/Icon/README.md",
+    "components/ListRow/README.md",
+    "components/ModeCard/README.md",
+    "components/NavItem/README.md",
+    "components/ShortcutKey/README.md",
+    "components/TutorialCard/README.md",
+    "components/UsageMeter/README.md",
+    "components/bundle.css",
+    "components/bundle.js",
+    "components/index.d.ts",
+    "tokens.css"
+  ],
+  "libraries": [
+    {
+      "name": "react",
+      "version": "18",
+      "global": "React"
+    },
+    {
+      "name": "react-dom",
+      "version": "18",
+      "global": "ReactDOM"
+    }
+  ],
+  "components": [
+    {
+      "name": "Button",
+      "group": "Actions",
+      "summary": "A button for one action."
+    },
+    {
+      "name": "ShortcutKey",
+      "group": "Actions",
+      "summary": "A small rounded key that shows one keyboard key."
+    },
+    {
+      "name": "Card",
+      "group": "Containers",
+      "summary": "The base surface for grouped content: a surface fill, a 1px border and radius-xl corners."
+    },
+    {
+      "name": "ModeCard",
+      "group": "Containers",
+      "summary": "A card that teaches one mode and its shortcut."
+    },
+    {
+      "name": "ListRow",
+      "group": "Containers",
+      "summary": "A row with an icon tile, a title, a description and one action on the right."
+    },
+    {
+      "name": "NavItem",
+      "group": "Navigation",
+      "summary": "One entry in the left navigation: a 20px line icon and a label."
+    },
+    {
+      "name": "UsageMeter",
+      "group": "Navigation",
+      "summary": "A compact card in the sidebar that shows weekly usage: titled rows, a thin progress bar, the reset time and the plan badge."
+    },
+    {
+      "name": "Badge",
+      "group": "Actions",
+      "summary": "A small uppercase pill for a plan or a label."
+    },
+    {
+      "name": "TutorialCard",
+      "group": "Containers",
+      "summary": "A video tutorial tile: a flat tinted surface, an optional badge, the duration, a title, a short description and a play button."
+    },
+    {
+      "name": "Icon",
+      "group": "Foundations",
+      "summary": "The product's line icon set: a 24px grid, 1.5px stroke, round caps and joins, drawn in the current text color."
+    }
+  ],
+  "assetGroups": []
+}

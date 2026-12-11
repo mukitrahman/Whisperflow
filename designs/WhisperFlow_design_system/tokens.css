@@ -1,0 +1,118 @@
+/* WhisperFlow — generated from tokens.json */
+:root, [data-theme="dark"] {
+  --bg: #15171c; /* Page background of the main content area. Text on it: text and text-muted. */
+  --sidebar: #1b1d22; /* Left navigation background. Text on it: text and text-muted. */
+  --surface: #1e2027; /* Cards, list panels and the usage card. Text on it: text, text-muted, accent. */
+  --surface-hover: #23262e; /* Hover state of a surface or card. Text on it: text. */
+  --surface-chip: #2b2e37; /* Quiet buttons, shortcut keys, progress tracks, icon tiles. Text on it: text and text-muted. Do not set accent text on it. */
+  --surface-chip-hover: #343843; /* Hover state of a chip or quiet button. Text on it: text only. */
+  --border: #ffffff14; /* One pixel hairline around cards and between list rows. Decorative only: a surface is also set apart by its fill. */
+  --text: #ffffff; /* Primary text and icons on bg, sidebar, surface and surface-chip. */
+  --text-muted: #9a9da6; /* Secondary text, inactive nav labels and descriptions on bg, sidebar, surface and surface-chip. */
+  --accent: #8b7cf6; /* The one brand color. Primary button fill, active progress, focus ring, small badges. As text only on bg and surface. */
+  --accent-hover: #a094f8; /* Hover state of an accent fill. */
+  --accent-soft: #8b7cf629; /* Soft tint behind a featured card or an icon. Text on it: text and text-muted. */
+  --on-accent: #15171c; /* Text and icons placed on an accent fill. Dark in the dark theme because white on the lighter violet misses 4.5 to 1. */
+  --success: #34d399; /* Positive state text and icons on surface and bg. Always paired with a word or an icon. */
+  --warning: #f5b544; /* Caution text and icons on surface and bg. Always paired with a word or an icon. */
+  --danger: #f26b6b; /* Error text and icons on surface and bg. Always paired with a word or an icon, never color alone. */
+}
+[data-theme="light"] {
+  --bg: #f6f6f8;
+  --sidebar: #ecedf1;
+  --surface: #ffffff;
+  --surface-hover: #f3f3f6;
+  --surface-chip: #ecedf1;
+  --surface-chip-hover: #e1e3e9;
+  --border: #00000014;
+  --text: #15171c;
+  --text-muted: #5e616b;
+  --accent: #5b49d6;
+  --accent-hover: #4b39c4;
+  --accent-soft: #5b49d61f;
+  --on-accent: #ffffff;
+  --success: #0f7b55;
+  --warning: #8a5a00;
+  --danger: #c23838;
+}
+:root {
+  --space-1: 4px; /* Tight gaps inside a chip. */
+  --space-2: 8px; /* Gap between a key and its neighbor, icon to label gap. */
+  --space-3: 12px; /* Gap between nav icon and label, button vertical padding step. */
+  --space-4: 16px; /* Row gap, button horizontal padding, sidebar side padding. */
+  --space-5: 20px; /* Gap between cards in a grid, card inner padding. */
+  --space-6: 24px; /* Card padding for large cards and list panels. */
+  --space-8: 32px; /* Space under the greeting. */
+  --space-10: 40px; /* Gap between page sections, main area side padding. */
+  --space-12: 48px; /* Main area top padding. */
+  --radius-sm: 8px; /* Small chips. */
+  --radius-md: 12px; /* Buttons, nav items, shortcut keys. */
+  --radius-lg: 16px; /* Usage card, icon tiles. */
+  --radius-xl: 20px; /* Cards, list panels, tutorial cards. */
+  --radius-pill: 999px; /* Badges, round arrow buttons. */
+  --font-sans: -apple-system, "SF Pro Text", "Inter", "Segoe UI", system-ui, sans-serif;
+  --text-greeting: 600 32px/38px var(--font-sans); /* Page greeting, once per screen. */
+  --text-title: 600 20px/26px var(--font-sans); /* Section titles such as Share the love. */
+  --text-card-title: 600 16px/22px var(--font-sans); /* Card and row titles. */
+  --text-nav: 500 15px/20px var(--font-sans); /* Sidebar labels. */
+  --text-body: 400 14px/20px var(--font-sans); /* Descriptions and body copy. */
+  --text-body-strong: 600 14px/20px var(--font-sans); /* Button labels, shortcut keys, values. */
+  --text-label: 500 12px/16px var(--font-sans); /* Small captions and durations. */
+  --text-badge: 700 11px/14px var(--font-sans); /* Uppercase pill badges only. */
+}
+.greeting {
+  font-family: var(--font-sans);
+  font-size: 32px;
+  line-height: 38px;
+  font-weight: 600;
+  letter-spacing: -0.8px;
+}
+.title {
+  font-family: var(--font-sans);
+  font-size: 20px;
+  line-height: 26px;
+  font-weight: 600;
+  letter-spacing: -0.3px;
+}
+.card-title {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 22px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.nav {
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 20px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.body {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.body-strong {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.label {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.badge {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  line-height: 14px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+}

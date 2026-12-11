@@ -1,0 +1,98 @@
+/** Login (WF-117, WF-118). Only the fixed demo credentials sign in. */
+import { useState } from 'react'
+import { Link, useNavigate } from 'react-router-dom'
+import { AuthShell } from '@/components/layout/AuthShell'
+import { Button } from '@/components/ui/Button'
+import { Field, Input } from '@/components/ui/Input'
+import { useApp } from '@/store/AppStore'
+import { isDemoCredentials, validateLogin, type LoginForm } from '@/lib/auth'
+
+export function LoginScreen() {
+  const navigate = useNavigate()
+  const { dispatch } = useApp()
+  const [form, setForm] = useState<LoginForm>({ email: '', password: '' })
+  const [errors, setErrors] = useState<Partial<Record<keyof LoginForm, string>>>({})
+
+  const update = <K extends keyof LoginForm>(key: K, value: LoginForm[K]) => setForm((f) => ({ ...f, [key]: value }))
+
+  const submit = (e: React.FormEvent) => {
+    e.preventDefault()
+    const result = validateLogin(form)
+    if (Object.keys(result).length > 0) {
+      setErrors(result)
+      return
+    }
+    if (!isDemoCredentials(form.email, form.password)) {
+      setErrors({ password: 'Incorrect email or password' })
+      return
+    }
+    setErrors({})
+    dispatch({ type: 'signIn' })
+    navigate('/onboarding') // prototype: every sign-in runs the onboarding tour
+  }
+
+  const signInWithGoogle = () => {
+    dispatch({ type: 'signIn' })
+    navigate('/onboarding')
+  }
+
+  return (
+    <AuthShell heading="Welcome back" subheading="Sign in to pick up where you left off.">
+      <Button variant="secondary" size="lg" className="w-full" onClick={signInWithGoogle} type="button">
+        <GoogleG /> Continue with Google
+      </Button>
+
+      <div className="my-5 flex items-center gap-3 label text-secondary">
+        <span className="h-px flex-1 bg-line" />
+        or
+        <span className="h-px flex-1 bg-line" />
+      </div>
+
+      <form onSubmit={submit} className="flex flex-col gap-4" noValidate>
+        <Field label="Work email" htmlFor="email" error={errors.email}>
+          <Input
+            id="email"
+            type="email"
+            value={form.email}
+            onChange={(e) => update('email', e.target.value)}
+            placeholder="johndoe@gmail.com"
+            autoComplete="email"
+            invalid={!!errors.email}
+          />
+        </Field>
+        <Field label="Password" htmlFor="password" error={errors.password}>
+          <Input
+            id="password"
+            type="password"
+            value={form.password}
+            onChange={(e) => update('password', e.target.value)}
+            placeholder="••••••••"
+            autoComplete="current-password"
+            invalid={!!errors.password}
+          />
+        </Field>
+        <Button type="submit" variant="primary" size="lg" className="mt-2 w-full">
+          Sign in
+        </Button>
+      </form>
+
+      <p className="body mt-6 text-center text-secondary">
+        New here?{' '}
+        <Link to="/signup" className="text-accent hover:underline">
+          Create an account
+        </Link>
+      </p>
+    </AuthShell>
+  )
+}
+
+function GoogleG() {
+  return (
+    <svg viewBox="0 0 24 24" className="h-4 w-4">
+      <path fill="#4285F4" d="M23 12.3c0-.8-.1-1.6-.2-2.3H12v4.3h6.2c-.3 1.4-1.1 2.6-2.4 3.4v2.8h3.9c2.2-2.1 3.3-5.1 3.3-8.2z" />
+      <path fill="#34A853" d="M12 24c3.2 0 5.9-1.1 7.9-2.9l-3.9-2.8c-1.1.7-2.5 1.1-4 1.1-3.1 0-5.6-2.1-6.6-4.9H1.4v3C3.4 21.3 7.4 24 12 24z" />
+      <path fill="#FBBC05" d="M5.4 14.5c-.2-.7-.4-1.4-.4-2.5s.1-1.8.4-2.5v-3H1.4C.5 8.2 0 10 0 12s.5 3.8 1.4 5.5l4-3z" />
+      <path fill="#EA4335" d="M12 4.8c1.8 0 3.3.6 4.6 1.8l3.4-3.4C17.9 1.2 15.2 0 12 0 7.4 0 3.4 2.7 1.4 6.5l4 3C6.4 6.9 8.9 4.8 12 4.8z" />
+    </svg>
+  )
+}

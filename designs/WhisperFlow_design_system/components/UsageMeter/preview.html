@@ -1,0 +1,6 @@
+<!-- @dsCard group="Navigation" height=250 -->
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>body{margin:0;padding:24px;background:var(--bg);color:var(--text);font-family:var(--font-sans)}</style></head><body><div id="root"></div><script>
+var h = React.createElement, W = window.WhisperFlow;
+function App(){return h('div',{style:{width:228}},h(W.UsageMeter,{title:'Sessions used this week',rows:[{label:'Dictation',value:'Unlimited'},{label:'Command',value:'3 / 25'}],progress:0.12,resetText:'Resets in 3 days',plan:'Free'}));}
+ReactDOM.createRoot(document.getElementById('root')).render(h(App));
+</script></body></html>

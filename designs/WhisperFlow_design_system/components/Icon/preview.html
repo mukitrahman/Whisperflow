@@ -1,0 +1,6 @@
+<!-- @dsCard group="Foundations" height=150 -->
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>body{margin:0;padding:24px;background:var(--bg);color:var(--text);font-family:var(--font-sans)}</style></head><body><div id="root"></div><script>
+var h = React.createElement, W = window.WhisperFlow;
+function App(){var n=['home','history','apps','settings','mic','command','gift','building','play','chevronLeft','chevronRight','chevronDown'];return h('div',{style:{display:'flex',gap:20,flexWrap:'wrap',color:'var(--text)'}},n.map(function(x){return h('div',{key:x,style:{display:'grid',justifyItems:'center',gap:8,width:72,font:'500 12px/16px var(--font-sans)',color:'var(--text-muted)'}},h(W.Icon,{name:x,size:24}),x);}));}
+ReactDOM.createRoot(document.getElementById('root')).render(h(App));
+</script></body></html>

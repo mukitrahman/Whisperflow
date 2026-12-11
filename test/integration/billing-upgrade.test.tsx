@@ -21,16 +21,10 @@ describe('upgrade flow', () => {
     const user = userEvent.setup()
     renderApp()
 
-    // Sign in (Google shortcut) — the prototype always runs onboarding first.
+    // Sign in (Google shortcut) — returning users skip onboarding.
     await user.click(await screen.findByRole('button', { name: /Continue with Google/i }))
 
-    // Onboarding: grant the mic, skip practice, finish the tour.
-    await user.click(await screen.findByRole('button', { name: /Grant microphone access/i }))
-    await user.click(await screen.findByRole('button', { name: /^Continue$/i }))
-    await user.click(await screen.findByRole('button', { name: /^Skip$/i }))
-    await user.click(await screen.findByRole('button', { name: /Start dictating/i }))
-
-    // Onboarding now lands on Home, whose heading greets the signed-in user.
+    // Returning users land on Home, whose heading greets the signed-in user.
     expect(
       await screen.findByRole('heading', { name: /Good (morning|afternoon|evening), Farhan/i })
     ).toBeInTheDocument()

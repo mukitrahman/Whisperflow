@@ -1,6 +1,6 @@
 /**
- * Front-end validation for login and signup (WF-117). There is no real auth:
- * only the fixed demo credentials sign in; any other valid-format form is rejected.
+ * Front-end validation for the auth screens (WF-117). There is no real auth:
+ * the in-memory account signs in, and signup replaces it with the new account.
  */
 import { isValidReferralCode } from './referral'
 
@@ -30,9 +30,13 @@ type Errors<T> = Partial<Record<keyof T, string>>
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
+export function isValidEmail(value: string): boolean {
+  return EMAIL.test(value.trim())
+}
+
 export function validateLogin(form: LoginForm): Errors<LoginForm> {
   const errors: Errors<LoginForm> = {}
-  if (!EMAIL.test(form.email.trim())) errors.email = 'Enter a valid email address'
+  if (!isValidEmail(form.email)) errors.email = 'Enter a valid email address'
   if (!form.password) errors.password = 'Enter your password'
   return errors
 }
@@ -41,7 +45,7 @@ export function validateSignup(form: SignupForm): Errors<SignupForm> {
   const errors: Errors<SignupForm> = {}
   if (!form.firstName.trim()) errors.firstName = 'Required'
   if (!form.lastName.trim()) errors.lastName = 'Required'
-  if (!EMAIL.test(form.email.trim())) errors.email = 'Enter a valid email address'
+  if (!isValidEmail(form.email)) errors.email = 'Enter a valid email address'
   if (form.password.length < 8) errors.password = 'Use at least 8 characters'
   if (form.referralCode?.trim() && !isValidReferralCode(form.referralCode)) {
     errors.referralCode = 'Enter a valid referral code, or leave it blank'

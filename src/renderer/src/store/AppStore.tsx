@@ -53,6 +53,7 @@ const initial: AppState = {
 
 type Action =
   | { type: 'signIn' }
+  | { type: 'signInExisting' }
   | { type: 'signOut' }
   | { type: 'completeOnboarding' }
   | { type: 'addSnippet'; snippet: Snippet }
@@ -76,6 +77,9 @@ function reducer(state: AppState, action: Action): AppState {
   switch (action.type) {
     case 'signIn':
       return { ...state, authenticated: true }
+    case 'signInExisting':
+      // Returning users skip onboarding.
+      return { ...state, authenticated: true, onboarded: true }
     case 'signOut':
       // Sign-out wipes session state but keeps the dummy content so re-signing in feels continuous.
       return { ...initial }

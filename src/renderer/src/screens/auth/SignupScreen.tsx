@@ -1,6 +1,7 @@
-/** Sign up (WF-117). Front-end validation only; new accounts jump into onboarding. */
+/** Sign up (WF-117). Validate details, verify the email code, then run onboarding. */
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
+import { OtpInput } from '@/components/auth/OtpInput'
 import { AuthShell } from '@/components/layout/AuthShell'
 import { Button } from '@/components/ui/Button'
 import { Field, Input } from '@/components/ui/Input'
@@ -20,6 +21,10 @@ export function SignupScreen() {
   })
   const [errors, setErrors] = useState<Partial<Record<keyof SignupForm, string>>>({})
   const [loading, setLoading] = useState(false)
+  const [step, setStep] = useState<'details' | 'verify'>('details')
+  const [otp, setOtp] = useState('')
+  const [otpError, setOtpError] = useState('')
+  const [verifying, setVerifying] = useState(false)
 
   const update = <K extends keyof SignupForm>(key: K, value: SignupForm[K]) =>
     setForm((f) => ({ ...f, [key]: value }))
@@ -39,23 +44,76 @@ export function SignupScreen() {
     const result = validateSignup(form)
     setErrors(result)
     if (Object.keys(result).length === 0) {
-      setLoading(true)
-      const referral = normalizeReferralCode(form.referralCode ?? '')
-      window.setTimeout(() => {
-        dispatch({
-          type: 'updateUser',
-          patch: {
-            firstName: form.firstName.trim(),
-            lastName: form.lastName.trim(),
-            email: form.email.trim(),
-            password: form.password
-          }
-        })
-        dispatch({ type: 'signIn' })
-        if (referral) dispatch({ type: 'extendTrial', days: REFERRAL_BONUS_DAYS })
-        navigate('/onboarding')
-      }, 600)
+      setOtp('')
+      setOtpError('')
+      setStep('verify')
     }
+  }
+
+  const verify = (e: React.FormEvent) => {
+    e.preventDefault()
+    if (verifying) return
+    if (otp.length !== 6) {
+      setOtpError('Enter the 6-character code')
+      return
+    }
+    setOtpError('')
+    setVerifying(true)
+    const referral = normalizeReferralCode(form.referralCode ?? '')
+    window.setTimeout(() => {
+      dispatch({
+        type: 'updateUser',
+        patch: {
+          firstName: form.firstName.trim(),
+          lastName: form.lastName.trim(),
+          email: form.email.trim(),
+          password: form.password
+        }
+      })
+      dispatch({ type: 'signIn' })
+      if (referral) dispatch({ type: 'extendTrial', days: REFERRAL_BONUS_DAYS })
+      navigate('/onboarding')
+    }, 600)
+  }
+
+  if (step === 'verify') {
+    return (
+      <AuthShell heading="Verify your email" subheading={`We sent a 6-character code to ${form.email.trim()}.`}>
+        <form onSubmit={verify} className="flex flex-col gap-4" noValidate>
+          <OtpInput
+            value={otp}
+            onChange={(value) => {
+              setOtp(value)
+              setOtpError('')
+            }}
+            error={otpError}
+            hint="Prototype — any 6 characters are accepted"
+            disabled={verifying}
+            autoFocus
+          />
+          <Button type="submit" variant="primary" size="lg" className="mt-1 w-full" disabled={verifying}>
+            {verifying ? 'Verifying…' : 'Verify email'}
+          </Button>
+        </form>
+
+        <div className="label mt-5 flex items-center justify-between text-secondary">
+          <button
+            type="button"
+            onClick={() => {
+              setStep('details')
+              setOtp('')
+              setOtpError('')
+            }}
+            className="text-accent hover:underline"
+          >
+            Edit details
+          </button>
+          <Link to="/login" className="text-accent hover:underline">
+            Back to sign in
+          </Link>
+        </div>
+      </AuthShell>
+    )
   }
 
   return (

@@ -35,8 +35,8 @@ export function LoginScreen() {
     setErrors({})
     setLoading(true)
     window.setTimeout(() => {
-      dispatch({ type: 'signIn' })
-      navigate('/onboarding') // prototype: every sign-in runs the onboarding tour
+      dispatch({ type: 'signInExisting' })
+      navigate('/home') // returning users skip onboarding
     }, 600)
   }
 
@@ -44,8 +44,8 @@ export function LoginScreen() {
     if (loading) return
     setLoading(true)
     window.setTimeout(() => {
-      dispatch({ type: 'signIn' })
-      navigate('/onboarding')
+      dispatch({ type: 'signInExisting' })
+      navigate('/home')
     }, 600)
   }
 
@@ -94,9 +94,9 @@ export function LoginScreen() {
         </Field>
 
         <div className="flex justify-end">
-          <button type="button" className="text-[12.5px] text-accent hover:underline">
+          <Link to="/forgot-password" className="text-[12.5px] text-accent hover:underline">
             Forgot password?
-          </button>
+          </Link>
         </div>
 
         <Button type="submit" variant="primary" size="lg" className="mt-1 w-full" disabled={loading}>

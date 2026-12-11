@@ -11,6 +11,7 @@ import { useKeyboardShortcuts } from './hooks/useKeyboardShortcuts'
 
 import { LoginScreen } from './screens/auth/LoginScreen'
 import { SignupScreen } from './screens/auth/SignupScreen'
+import { ForgotPasswordScreen } from './screens/auth/ForgotPasswordScreen'
 import { OnboardingScreen } from './screens/onboarding/OnboardingScreen'
 
 import { AppShell } from './components/layout/AppShell'
@@ -47,6 +48,10 @@ function MainRoutes() {
     <Routes>
       <Route path="/login" element={state.authenticated ? <Navigate to="/home" /> : <LoginScreen />} />
       <Route path="/signup" element={state.authenticated ? <Navigate to="/onboarding" /> : <SignupScreen />} />
+      <Route
+        path="/forgot-password"
+        element={state.authenticated ? <Navigate to="/home" /> : <ForgotPasswordScreen />}
+      />
 
       <Route path="/onboarding" element={<Guard><OnboardingScreen /></Guard>} />
       <Route path="/onboarding/:step" element={<Guard><OnboardingScreen /></Guard>} />

@@ -8,9 +8,9 @@ Whisperflow is a functional prototype. The product scope and tech stack aren't s
 
 Local desktop app with no backend (ADR-002): Electron + React + TypeScript + Vite (electron-vite), Tailwind CSS v4, Radix UI, Lucide icons, Vitest for tests. All data is local mock/seed data, and auth, payments, STT and integrations are simulated.
 
-Design source of truth: `designs/WhisperFlow_design_system/` and `docs/product-brief.md`; the original artboards and session handover are kept locally in the backup, not in the public repo.
+Design source of truth: `designs/WhisperFlow_design_system/` and `docs/Detailed-WhisperFlow-PRD.md`; the original artboards and session handover are kept locally in the backup, not in the public repo.
 
-**Prompt log (required deliverable):** log only the prompts that matter in `docs/prompt-log.md`, under "Deliverable 5: Functional Prototype" only, in the Goal / Prompt / Outcome format. Keep an entry when it improves the product, adds a feature, sets a product/architecture decision, or shows strong product judgment. Skip routine continuation, tooling, model-routing and admin prompts. Never edit the earlier sections.
+**Prompt log (required deliverable):** log only the prompts that matter in `docs/promptlog.md`, under "Deliverable 5: Functional Prototype" only, in the Goal / Prompt / Outcome format. Keep an entry when it improves the product, adds a feature, sets a product/architecture decision, or shows strong product judgment. Skip routine continuation, tooling, model-routing and admin prompts. Never edit the earlier sections.
 
 ## Commands
 

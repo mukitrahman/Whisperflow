@@ -4,7 +4,7 @@
 **Status:** Accepted
 
 ## Context
-The design-phase brief (`docs/product-brief.md`) proposed Next.js, NextAuth and Stripe, deployed on Vercel. The prototype requirement has since been narrowed: no backend, and the app must feel like a real desktop product that anyone can run on their own machine. The product itself is macOS-first, and all 20 design artboards are desktop windows (1280×800).
+The design-phase brief (`docs/Detailed-WhisperFlow-PRD.md`) proposed Next.js, NextAuth and Stripe, deployed on Vercel. The prototype requirement has since been narrowed: no backend, and the app must feel like a real desktop product that anyone can run on their own machine. The product itself is macOS-first, and all 20 design artboards are desktop windows (1280×800).
 
 ## Decision
 Use Electron with React, TypeScript and Vite (via electron-vite). For the UI, keep what the brief chose: Tailwind CSS v4 with the design system tokens, Radix UI primitives and Lucide icons. Unit and integration tests run on Vitest (see ADR-001).

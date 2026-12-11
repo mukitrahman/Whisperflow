@@ -3,7 +3,7 @@
 **Overall Progress:** `100%`
 
 ## TLDR
-Build WhisperFlow as a local Electron + React desktop app with no backend. It covers all 20 screens from `docs/product-brief.md`, so every MVP user story from WF-101 to WF-404 can be seen and clicked through. All data is mock data kept on the device. Dictation, AI rephrase, auth and payments are simulated. Anyone can run it with `npm install && npm start`, and it should look and feel like a real product.
+Build WhisperFlow as a local Electron + React desktop app with no backend. It covers all 20 screens from `docs/Detailed-WhisperFlow-PRD.md`, so every MVP user story from WF-101 to WF-404 can be seen and clicked through. All data is mock data kept on the device. Dictation, AI rephrase, auth and payments are simulated. Anyone can run it with `npm install && npm start`, and it should look and feel like a real product.
 
 ## Critical Decisions
 - **Stack:** Electron + React + TypeScript via electron-vite (ADR-002). It gives a real desktop window and needs no server.

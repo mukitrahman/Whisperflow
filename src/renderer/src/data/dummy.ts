@@ -1,6 +1,6 @@
 /**
  * Dummy data for the WhisperFlow prototype. Held in memory and reset on reload.
- * Values match the product brief and design system (`docs/product-brief.md`).
+ * Values match the product brief and design system (`docs/Detailed-WhisperFlow-PRD.md`).
  */
 import type {
   AudioSettings,

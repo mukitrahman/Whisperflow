@@ -1,12 +1,16 @@
 # Docs
 
-Curated project documentation for the public repo.
+Public deliverables for WhisperFlow. Everything lives directly in this folder.
 
-- [Prompt log](prompt-log.md) — product prompts and outcomes, including Deliverable 5: Functional Prototype.
-- [Product brief](product-brief.md) — the product and design brief.
-- [User stories](user-stories.md) — WF-101 through WF-404.
-- [Design system](../designs/WhisperFlow_design_system/) — tokens and components used by the app.
+> Looking for how to run WhisperFlow, the demo credentials, or the five key product bets? See the repository root [README](../README.md).
 
-The original build-session handover, session notes and HTML artboards are kept locally in the backup and are not part of the public repo.
+- [Prompt log](promptlog.md)
+- [Detailed product requirements](Detailed-WhisperFlow-PRD.md)
+- [Customer profile & targeting](<Customer_Profile_&_Targetting.md>)
+- [Detailed roadmap](Detailed_Roadmap.md)
+- [Feature list](Feature_list.pdf)
+- [Outcome-based roadmap](<Outcome Based Product Roadmap (Now, Next, Later).pdf>)
+- [Architecture](WhisperFlow-Architecture.pdf)
+- [Design system](../designs/WhisperFlow_design_system/)
 
 Project-level guidance lives in [`.claude/CLAUDE.md`](../.claude/CLAUDE.md).

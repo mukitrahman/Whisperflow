@@ -44,7 +44,12 @@ export function SignupScreen() {
       window.setTimeout(() => {
         dispatch({
           type: 'updateUser',
-          patch: { firstName: form.firstName.trim(), lastName: form.lastName.trim(), email: form.email.trim() }
+          patch: {
+            firstName: form.firstName.trim(),
+            lastName: form.lastName.trim(),
+            email: form.email.trim(),
+            password: form.password
+          }
         })
         dispatch({ type: 'signIn' })
         if (referral) dispatch({ type: 'extendTrial', days: REFERRAL_BONUS_DAYS })

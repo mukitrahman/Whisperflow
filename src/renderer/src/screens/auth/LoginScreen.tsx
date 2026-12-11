@@ -1,15 +1,15 @@
-/** Login (WF-117, WF-118). Only the fixed demo credentials sign in. */
+/** Login (WF-117, WF-118). The in-memory account signs in. */
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { AuthShell } from '@/components/layout/AuthShell'
 import { Button } from '@/components/ui/Button'
 import { Field, Input } from '@/components/ui/Input'
 import { useApp } from '@/store/AppStore'
-import { isDemoCredentials, validateLogin, type LoginForm } from '@/lib/auth'
+import { validateLogin, type LoginForm } from '@/lib/auth'
 
 export function LoginScreen() {
   const navigate = useNavigate()
-  const { dispatch } = useApp()
+  const { state, dispatch } = useApp()
   const [form, setForm] = useState<LoginForm>({ email: '', password: '' })
   const [errors, setErrors] = useState<Partial<Record<keyof LoginForm, string>>>({})
   const [loading, setLoading] = useState(false)
@@ -25,7 +25,10 @@ export function LoginScreen() {
       setErrors(result)
       return
     }
-    if (!isDemoCredentials(form.email, form.password)) {
+    const matchesAccount =
+      state.user.email.trim().toLowerCase() === form.email.trim().toLowerCase() &&
+      state.user.password === form.password
+    if (!matchesAccount) {
       setErrors({ password: 'Incorrect email or password' })
       return
     }

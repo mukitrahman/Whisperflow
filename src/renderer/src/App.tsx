@@ -60,7 +60,7 @@ function MainRoutes() {
         <Route path="/snippets" element={<SnippetsScreen />} />
 
         <Route path="/settings" element={<SettingsLayout />}>
-          <Route index element={<Navigate to="audio" replace />} />
+          <Route index element={<Navigate to="account" replace />} />
           <Route path="audio" element={<AudioSettingsScreen />} />
           <Route path="shortcuts" element={<ShortcutsSettingsScreen />} />
           <Route path="privacy" element={<PrivacySettingsScreen />} />

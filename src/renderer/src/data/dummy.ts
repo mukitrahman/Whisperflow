@@ -20,6 +20,7 @@ export const user: User = {
   firstName: 'Farhan',
   lastName: 'Kabir',
   email: 'farhan.kabir@company.com',
+  password: 'WhisperFlow@2026',
   googleEmail: 'farhan.kabir@gmail.com',
   passwordChangedDaysAgo: 23
 }

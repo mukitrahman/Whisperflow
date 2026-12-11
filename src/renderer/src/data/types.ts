@@ -10,6 +10,8 @@ export interface User {
   firstName: string
   lastName: string
   email: string
+  /** In-memory password for the demo account; updated from Settings → Account. */
+  password: string
   /** Google account linked for one-click sign-in (WF-118), or null. */
   googleEmail: string | null
   passwordChangedDaysAgo: number

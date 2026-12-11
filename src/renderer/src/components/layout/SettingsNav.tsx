@@ -9,10 +9,10 @@ interface Item {
 }
 
 const items: Item[] = [
+  { to: '/settings/account', label: 'Account', icon: UserCircle },
   { to: '/settings/audio', label: 'Audio', icon: Headphones },
   { to: '/settings/shortcuts', label: 'Keyboard shortcuts', icon: Keyboard },
-  { to: '/settings/privacy', label: 'Privacy', icon: Shield },
-  { to: '/settings/account', label: 'Account', icon: UserCircle }
+  { to: '/settings/privacy', label: 'Privacy', icon: Shield }
 ]
 
 export function SettingsNav() {

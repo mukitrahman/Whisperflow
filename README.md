@@ -4,6 +4,14 @@ A functional desktop prototype of WhisperFlow, a voice-first dictation app. It o
 
 No backend. No API keys. No real microphone or AI calls. All data is dummy data held in memory and resets on reload — see `.claude/decisions/002-electron-react-desktop-stack.md` for the rationale.
 
+## Key product bets
+
+1. **Start with people who write all day.** Support reps and PMs at tech companies come first, because their messages repeat and the time saved is easy to measure.
+2. **The drawer is the product.** Dictation isn't a screen you visit. Press ⌘⌥, speak, and clean text lands wherever you're already working.
+3. **Win the daily habit first, then actions.** Month 1 nails dictation plus Gmail and Slack. Command Mode ("Hey WhisperFlow") follows in Next, across Notion and Teams.
+4. **Privacy by design builds trust.** Speech goes to a cloud model for accuracy, but audio is never stored, and transcripts stay on the user's Mac.
+5. **Price low and learn fast.** Pro is $12 a month, with a 14 day trial (44 days with a referral). That proves willingness to pay before we test the $15 to $30 a team would pay.
+
 ## Demo credentials
 
 The prototype accepts one fixed account for email/password sign-in:
@@ -41,47 +49,6 @@ This writes `release/mac-arm64/WhisperFlow.app`. Double-click it in place, or dr
 
 Two pins are deliberate: `@vitejs/plugin-react` stays on v4 (v5's rolldown transform deadlocks the renderer build on Vite 7) and `jsdom` stays on v30 (v31 hangs on init here). Both block `npm run build` / `npm test` on the newer versions.
 
-## Deploy on Vercel
-
-`vercel.json` builds the browser app with `npm run build` and publishes `out/renderer`. The GitHub-connected Vercel project redeploys on every push to `main`.
-
-The browser build has no Electron bridge, so Start dictation, the ⌘⌥ chord and Apps test actions open the drawer as an in-page route instead of a separate always-on-top window. Close, Esc, Send and the 5-second timer return via browser history. Native-only behavior (a separate window and a global shortcut while the app is unfocused) stays desktop-only.
-
-## Design system
-
-The app follows `designs/WhisperFlow_design_system/` (tokens.css / tokens.json, `Implementation.md`, component APIs and previews). Dark tokens are the default; light tokens are defined on `[data-theme='light']` but there is no theme toggle. The look is flat surfaces with hairline borders, no gradients, no shadows, one accent primary action per view, sentence-case labels and 1.5px Lucide icons, with a 260px sidebar around a 1000px content column. The wordmark is text only — no logo mark. `src/renderer/src/styles.css` maps the tokens into Tailwind `@theme` and the `.wf-*` component classes.
-
-## Keyboard shortcuts
-
-| Keys | Action |
-|---|---|
-| ⌘⌥ | Open the floating dictation drawer (5s countdown after the dictation ends) |
-| ⌘K | Open Snippets |
-| ⌘, | Open Settings |
-
-The ⌘⌥ chord works while the WhisperFlow window is focused — Electron cannot register a modifier-only global hotkey. The drawer floats above the app, streams the transcript, offers Copy, shows a listener waveform beneath the card, and its close button is ringed by a 5-second countdown that starts when the dictation ends. The main window stays visible throughout and is refocused when the drawer closes. Apps test actions open the same drawer in draft mode with a Send button. Home's Try voice command opens it in command mode with the wake-word actions.
-
-The full-screen Dictation module is intentionally not routed in this build; dictation lives in the drawer.
-
-## What's in it
-
-**The core flows**, with dictation living in the floating drawer:
-
-| Area | Screens |
-|---|---|
-| Auth | Login, Sign Up (optional referral code adds 30 days to the 14-day trial) |
-| Onboarding | Mic permission → Practice dictation → Shortcuts |
-| Home | Time-based greeting; two mode cards (Dictation ⌘⌥, Command mode “Hey WhisperFlow”); Share the love with the FARHAN-K7Q2 referral card; three tutorial cards |
-| History | Dictation and Commands tabs; search, format filter, copy and export for dictations |
-| Apps | Connected / Available / Coming soon; Gmail, Slack, Notion and Microsoft Teams with official brand marks, plus ten coming-soon apps; test actions open the drawer |
-| Drawer | ⌘⌥ floating window: live transcript, Copy / Pause, listener waveform, 5s countdown after the dictation ends; draft mode with Send from Apps |
-| Snippets | Grid + create / edit / delete modal with name, trigger and content (validation) |
-| Export | Modal with Markdown / Plain / Rich Text + clipboard / download / Notion |
-| Settings | Audio (incl. wake word), Keyboard shortcuts, Privacy, Account |
-| Billing | Opened from the sidebar usage card; usage meter, 3-tier plan picker, invoice table, Checkout |
-
-**Covers the MVP flows** (WF-101 through WF-404) from `docs/user-stories.md`; the original full-screen dictation screens stay in the codebase but are no longer routed.
-
 ## What it simulates
 
 - **Demo user** — Farhan Kabir (`farhan.kabir@company.com`); the referral code derives from his first name (FARHAN-K7Q2).
@@ -95,39 +62,3 @@ The full-screen Dictation module is intentionally not routed in this build; dict
 - **Sign-in with Google** is a one-click shortcut that signs the dummy user in.
 - **Stripe checkout** validates the card (Luhn + expiry + CVC) and "subscribes" in-memory. Nothing is charged.
 - **Clipboard** and **Download** exports work for real. **Notion** export is simulated.
-
-## Project layout
-
-```
-src/
-  main/              Electron main process (window creation, app menu hook)
-  preload/           contextBridge — exposes a tiny safe API to the renderer
-  renderer/
-    index.html       Vite entry
-    src/
-      main.tsx       mounts React under HashRouter (works under file://)
-      App.tsx        routes + guard
-      data/          dummy data + domain types
-      store/         AppStore (React context, in-memory, reset on reload)
-      lib/           pure logic: usage, snippets, transcript, rephrase, export, history, auth, checkout, shortcuts
-      components/    layout (AppShell, AppSidebar, SettingsNav, AuthShell) + ui primitives + dictation bits
-      screens/       one folder per feature, matching the product brief and design system
-test/
-  unit/              pure-logic tests (47)
-  integration/       full React flows over the real store (7)
-docs/                   product brief, user stories, prompt log
-.claude/             CLAUDE.md, ADRs, plans
-```
-
-## Design system
-
-Tailwind CSS v4 with the handover's tokens baked in. Colors are available as utilities: `bg-base`, `bg-surface`, `bg-elevated`, `text-primary`, `text-secondary`, `bg-accent`, `border-line`, and so on. See `src/renderer/src/styles.css`.
-
-Integration brand marks come from `react-icons` (Simple Icons; Slack from Font Awesome Free, CC BY 4.0).
-
-## Conventions
-
-- **Test-first.** Pure logic in `lib/` lives under `test/unit/`. UI flows live under `test/integration/`. See ADR-001.
-- **No persistence.** The in-memory store resets on reload. Changing dummy seeds means editing `src/renderer/src/data/dummy.ts`.
-- **No secrets.** There are none in this prototype, and none ever need to be. `.env*` is gitignored.
-- **Branch strategy.** Local-only `main` unless the user asks to push.

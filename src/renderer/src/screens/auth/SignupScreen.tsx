@@ -19,27 +19,59 @@ export function SignupScreen() {
     referralCode: ''
   })
   const [errors, setErrors] = useState<Partial<Record<keyof SignupForm, string>>>({})
+  const [loading, setLoading] = useState(false)
 
-  const update = <K extends keyof SignupForm>(key: K, value: SignupForm[K]) => setForm((f) => ({ ...f, [key]: value }))
+  const update = <K extends keyof SignupForm>(key: K, value: SignupForm[K]) =>
+    setForm((f) => ({ ...f, [key]: value }))
+
+  const signUpWithGoogle = () => {
+    if (loading) return
+    setLoading(true)
+    window.setTimeout(() => {
+      dispatch({ type: 'signIn' })
+      navigate('/onboarding')
+    }, 600)
+  }
 
   const submit = (e: React.FormEvent) => {
     e.preventDefault()
+    if (loading) return
     const result = validateSignup(form)
     setErrors(result)
     if (Object.keys(result).length === 0) {
+      setLoading(true)
       const referral = normalizeReferralCode(form.referralCode ?? '')
-      dispatch({
-        type: 'updateUser',
-        patch: { firstName: form.firstName.trim(), lastName: form.lastName.trim(), email: form.email.trim() }
-      })
-      dispatch({ type: 'signIn' })
-      if (referral) dispatch({ type: 'extendTrial', days: REFERRAL_BONUS_DAYS })
-      navigate('/onboarding')
+      window.setTimeout(() => {
+        dispatch({
+          type: 'updateUser',
+          patch: { firstName: form.firstName.trim(), lastName: form.lastName.trim(), email: form.email.trim() }
+        })
+        dispatch({ type: 'signIn' })
+        if (referral) dispatch({ type: 'extendTrial', days: REFERRAL_BONUS_DAYS })
+        navigate('/onboarding')
+      }, 600)
     }
   }
 
   return (
-    <AuthShell heading="Create your account" subheading="One minute to set up, a lifetime of saved keystrokes.">
+    <AuthShell heading="Create your account" subheading="Start dictating in minutes.">
+      <Button
+        variant="secondary"
+        size="lg"
+        className="w-full"
+        onClick={signUpWithGoogle}
+        type="button"
+        disabled={loading}
+      >
+        <GoogleG /> Continue with Google
+      </Button>
+
+      <div className="my-5 flex items-center gap-3 label text-secondary">
+        <span className="h-px flex-1 bg-line" />
+        or
+        <span className="h-px flex-1 bg-line" />
+      </div>
+
       <form onSubmit={submit} className="flex flex-col gap-4" noValidate>
         <div className="grid grid-cols-2 gap-3">
           <Field label="First name" htmlFor="first" error={errors.firstName}>
@@ -61,6 +93,7 @@ export function SignupScreen() {
             />
           </Field>
         </div>
+
         <Field label="Work email" htmlFor="email" error={errors.email}>
           <Input
             id="email"
@@ -71,16 +104,18 @@ export function SignupScreen() {
             invalid={!!errors.email}
           />
         </Field>
+
         <Field label="Password" htmlFor="password" hint="At least 8 characters" error={errors.password}>
           <Input
             id="password"
             type="password"
             value={form.password}
             onChange={(e) => update('password', e.target.value)}
-            placeholder="••••••••"
+            placeholder="Enter your password"
             invalid={!!errors.password}
           />
         </Field>
+
         <Field
           label="Referral code"
           htmlFor="referral"
@@ -95,8 +130,9 @@ export function SignupScreen() {
             invalid={!!errors.referralCode}
           />
         </Field>
-        <Button type="submit" variant="primary" size="lg" className="mt-2 w-full">
-          Create account
+
+        <Button type="submit" variant="primary" size="lg" className="mt-1 w-full" disabled={loading}>
+          {loading ? 'Creating account…' : 'Create account'}
         </Button>
       </form>
 
@@ -110,5 +146,16 @@ export function SignupScreen() {
         </Link>
       </p>
     </AuthShell>
+  )
+}
+
+function GoogleG() {
+  return (
+    <svg viewBox="0 0 24 24" className="h-4 w-4">
+      <path fill="#4285F4" d="M23 12.3c0-.8-.1-1.6-.2-2.3H12v4.3h6.2c-.3 1.4-1.1 2.6-2.4 3.4v2.8h3.9c2.2-2.1 3.3-5.1 3.3-8.2z" />
+      <path fill="#34A853" d="M12 24c3.2 0 5.9-1.1 7.9-2.9l-3.9-2.8c-1.1.7-2.5 1.1-4 1.1-3.1 0-5.6-2.1-6.6-4.9H1.4v3C3.4 21.3 7.4 24 12 24z" />
+      <path fill="#FBBC05" d="M5.4 14.5c-.2-.7-.4-1.4-.4-2.5s.1-1.8.4-2.5v-3H1.4C.5 8.2 0 10 0 12s.5 3.8 1.4 5.5l4-3z" />
+      <path fill="#EA4335" d="M12 4.8c1.8 0 3.3.6 4.6 1.8l3.4-3.4C17.9 1.2 15.2 0 12 0 7.4 0 3.4 2.7 1.4 6.5l4 3C6.4 6.9 8.9 4.8 12 4.8z" />
+    </svg>
   )
 }

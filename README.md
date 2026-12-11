@@ -1,6 +1,6 @@
 # WhisperFlow
 
-A functional desktop prototype of WhisperFlow, a voice-first dictation app. It opens as a real macOS window, works entirely offline, and covers all 20 screens from the design handover.
+A functional desktop prototype of WhisperFlow, a voice-first dictation app. It opens as a real macOS window. The prototype runs locally with simulated transcription; in the product, audio goes to the server for transcription and is never stored.
 
 **Live demo:** [whisperflow-plum.vercel.app](https://whisperflow-plum.vercel.app/)
 

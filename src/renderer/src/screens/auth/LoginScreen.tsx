@@ -12,11 +12,14 @@ export function LoginScreen() {
   const { dispatch } = useApp()
   const [form, setForm] = useState<LoginForm>({ email: '', password: '' })
   const [errors, setErrors] = useState<Partial<Record<keyof LoginForm, string>>>({})
+  const [loading, setLoading] = useState(false)
 
-  const update = <K extends keyof LoginForm>(key: K, value: LoginForm[K]) => setForm((f) => ({ ...f, [key]: value }))
+  const update = <K extends keyof LoginForm>(key: K, value: LoginForm[K]) =>
+    setForm((f) => ({ ...f, [key]: value }))
 
   const submit = (e: React.FormEvent) => {
     e.preventDefault()
+    if (loading) return
     const result = validateLogin(form)
     if (Object.keys(result).length > 0) {
       setErrors(result)
@@ -27,18 +30,32 @@ export function LoginScreen() {
       return
     }
     setErrors({})
-    dispatch({ type: 'signIn' })
-    navigate('/onboarding') // prototype: every sign-in runs the onboarding tour
+    setLoading(true)
+    window.setTimeout(() => {
+      dispatch({ type: 'signIn' })
+      navigate('/onboarding') // prototype: every sign-in runs the onboarding tour
+    }, 600)
   }
 
   const signInWithGoogle = () => {
-    dispatch({ type: 'signIn' })
-    navigate('/onboarding')
+    if (loading) return
+    setLoading(true)
+    window.setTimeout(() => {
+      dispatch({ type: 'signIn' })
+      navigate('/onboarding')
+    }, 600)
   }
 
   return (
-    <AuthShell heading="Welcome back" subheading="Sign in to pick up where you left off.">
-      <Button variant="secondary" size="lg" className="w-full" onClick={signInWithGoogle} type="button">
+    <AuthShell heading="Welcome back" subheading="Sign in to continue to WhisperFlow.">
+      <Button
+        variant="secondary"
+        size="lg"
+        className="w-full"
+        onClick={signInWithGoogle}
+        type="button"
+        disabled={loading}
+      >
         <GoogleG /> Continue with Google
       </Button>
 
@@ -49,7 +66,7 @@ export function LoginScreen() {
       </div>
 
       <form onSubmit={submit} className="flex flex-col gap-4" noValidate>
-        <Field label="Work email" htmlFor="email" error={errors.email}>
+        <Field label="Email" htmlFor="email" error={errors.email}>
           <Input
             id="email"
             type="email"
@@ -60,27 +77,38 @@ export function LoginScreen() {
             invalid={!!errors.email}
           />
         </Field>
+
         <Field label="Password" htmlFor="password" error={errors.password}>
           <Input
             id="password"
             type="password"
             value={form.password}
             onChange={(e) => update('password', e.target.value)}
-            placeholder="••••••••"
+            placeholder="Enter your password"
             autoComplete="current-password"
             invalid={!!errors.password}
           />
         </Field>
-        <Button type="submit" variant="primary" size="lg" className="mt-2 w-full">
-          Sign in
+
+        <div className="flex justify-end">
+          <button type="button" className="text-[12.5px] text-accent hover:underline">
+            Forgot password?
+          </button>
+        </div>
+
+        <Button type="submit" variant="primary" size="lg" className="mt-1 w-full" disabled={loading}>
+          {loading ? 'Signing in…' : 'Sign in'}
         </Button>
       </form>
 
       <p className="body mt-6 text-center text-secondary">
-        New here?{' '}
+        No account?{' '}
         <Link to="/signup" className="text-accent hover:underline">
-          Create an account
+          Create one free
         </Link>
+      </p>
+      <p className="label mt-4 text-center text-secondary">
+        By continuing you agree to our Terms of Service and Privacy Policy.
       </p>
     </AuthShell>
   )

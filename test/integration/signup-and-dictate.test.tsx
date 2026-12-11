@@ -35,7 +35,7 @@ describe('signup → onboarding → dictation', () => {
     const user = userEvent.setup()
     renderApp()
 
-    await user.click(screen.getByRole('link', { name: /Create an account/i }))
+    await user.click(screen.getByRole('link', { name: /Create one free/i }))
 
     await user.type(screen.getByLabelText(/First name/i), 'Alex')
     await user.type(screen.getByLabelText(/Last name/i), 'Doe')

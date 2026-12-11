@@ -720,3 +720,29 @@ body.overlay-body {
 body.overlay-web {
   background: var(--bg);
 }
+
+/* Auth carousel: waveform pulse + reduced-motion opt-out. */
+@keyframes auth-wave {
+  0%,
+  100% {
+    transform: scaleY(0.45);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+.auth-wave-bar {
+  transform-origin: center;
+  animation: auth-wave 1.2s ease-in-out infinite;
+}
+.auth-carousel-track {
+  will-change: transform;
+}
+@media (prefers-reduced-motion: reduce) {
+  .auth-wave-bar {
+    animation: none;
+  }
+  .auth-carousel-track {
+    transition: none !important;
+  }
+}
